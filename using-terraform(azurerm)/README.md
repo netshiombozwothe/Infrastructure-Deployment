@@ -1,71 +1,105 @@
-# Azure Network Deployment and Connectivity Testing Using Terraform
+# Azure Infrastructure Deployment using Terraform
 
 ## 1. Project Overview
 
-This project focuses on deploying Azure network infrastructure using Terraform and configuring network security rules through the Azure Portal.
+This project demonstrates the deployment of Azure infrastructure using Terraform (Infrastructure as Code).
 
-The objective is to gain practical experience with Infrastructure as Code, Azure Network Security Groups, network segmentation and private network communication between Windows Virtual Machines.
+The objective was to provision and configure an Azure environment consisting of two Windows Virtual Machines, a Virtual Network, multiple subnets, Network Interfaces, and Network Security Groups.
+
+Terraform was used to automate the infrastructure provisioning process, reducing the need to manually create individual Azure resources through the Azure Portal.
 
 ## 2. Project Objectives
 
 - Deploy Azure infrastructure using Terraform.
-- Create a Virtual Network with two separate subnets.
-- Deploy two Windows Server Virtual Machines.
-- Configure Network Security Groups through the Azure Portal.
-- Enable ICMP communication from Webserver 2 to Webserver 1.
-- Establish an RDP connection from Webserver 1 to Webserver 2 using private IP addressing.
-- Understand how Azure NSGs and Windows Firewall work together to control network traffic.
+- Understand Infrastructure as Code (IaC).
+- Configure Azure Virtual Networks and subnets.
+- Allocate static private IP addresses to virtual machines.
+- Deploy Windows Server 2022 virtual machines.
+- Create and associate Network Security Groups.
+- Understand Terraform resource dependencies and lifecycle management.
 
 ## 3. Technologies Used
 
-- Microsoft Azure
-- Terraform
-- AzureRM Provider
-- Windows Server 2022
-- Network Security Groups
-- Remote Desktop Protocol (RDP)
-- ICMP
+| Technology | Purpose |
+|---|---|
+| Microsoft Azure | Cloud infrastructure |
+| Terraform | Infrastructure provisioning |
+| AzureRM Provider | Terraform integration with Azure |
+| Windows Server 2022 | Virtual machine operating system |
+| Azure Networking | Network infrastructure |
 
 ## 4. Infrastructure Architecture
 
-The infrastructure consists of a Virtual Network containing two subnets.
+The project deploys the following resources:
 
-Each subnet hosts a Windows Server Virtual Machine through a dedicated Network Interface.
+| Resource | Configuration |
+|---|---|
+| Resource Group | rg1 |
+| Location | South Africa North |
+| Virtual Network | vnet1 |
+| VNet Address Space | 10.0.0.0/24 |
+| Subnet 1 | 10.0.0.0/26 |
+| Subnet 2 | 10.0.0.128/26 |
+| Network Security Groups | nsg1, nsg2 |
+| Network Interfaces | nic1, nic2 |
+| Virtual Machines | vm1, vm2 |
+| Operating System | Windows Server 2022 |
+| Private IP - VM1 | 10.0.0.40 |
+| Private IP - VM2 | 10.0.0.140 |
 
-Each workload has an associated Network Security Group, configured to control network traffic.
+## 5. Deployment Process
 
-## 5. Implementation
+The infrastructure was provisioned using Terraform.
 
-### 5.1 Infrastructure Deployment Using Terraform
+The general deployment workflow:
 
-Terraform is used to provision the Resource Group, Virtual Network, subnets, Network Security Groups, Network Interfaces and Windows Virtual Machines.
+1. Configure the AzureRM provider.
+2. Define the required Azure resources.
+3. Configure the virtual network and subnets.
+4. Create Network Security Groups.
+5. Deploy network interfaces and assign static private IP addresses.
+6. Provision Windows virtual machines.
+7. Associate the Network Security Groups with their respective network resources.
+8. Validate the deployed infrastructure.
 
-### 5.2 Network Security Configuration Using Azure Portal
+## 6. Key Concepts Demonstrated
 
-After infrastructure deployment, inbound security rules are configured manually through the Azure Portal.
+- Infrastructure as Code (IaC).
+- Terraform resource declarations.
+- Terraform variables and sensitive values.
+- Resource dependencies and references.
+- Azure Virtual Networking.
+- Subnet addressing and IP allocation.
+- Static private IP configuration.
+- Network Security Group associations.
+- Terraform lifecycle management using prevent_destroy.
 
-### 5.3 ICMP Connectivity Testing
+## 7. Project Screenshots
 
-Test ICMP communication from Webserver 2 to Webserver 1 using the ping command and verify that Echo Requests and Replies are successfully exchanged.
+Screenshots demonstrating the deployed infrastructure will be included here.
 
-### 5.4 Remote Desktop Connectivity Testing
-
-Initiate an RDP connection from Webserver 1 to Webserver 2 using its private IP address.
-
-Verify that the connection can be established successfully.
-
-## 6. Testing and Results
-
-Document the commands, configurations, screenshots and outcomes of each connectivity test.
-
-## 7. Challenges Encountered
-
-Document configuration issues, troubleshooting steps and their resolutions.
+Suggested evidence:
+- Azure Resource Groups.
+- Virtual Network and subnet configuration.
+- Network Security Groups.
+- Network Interface IP configurations.
+- Virtual Machines and their deployment status.
 
 ## 8. Lessons Learned
 
-Document practical lessons about Terraform, Azure networking, NSG rules, Windows Firewall, ICMP and RDP.
+This project provided practical experience in provisioning Azure infrastructure through Terraform and understanding how different Azure resources depend on one another.
+
+It also strengthened my understanding of Azure networking, private IP allocation, subnet configuration, and Infrastructure as Code.
 
 ## 9. Future Improvements
 
-Explore automating NSG configuration using Terraform and implementing additional network security controls.
+- Implement Terraform modules.
+- Introduce reusable variables and outputs.
+- Improve state management using remote Terraform state.
+- Configure NSG rules through Terraform.
+- Implement more advanced network security configurations.
+- Integrate Terraform with an automated CI/CD pipeline.
+
+## 10. Disclaimer
+
+This project was developed for learning and portfolio demonstration purposes. Infrastructure should be reviewed for security, availability, and cost implications before being used in production.
